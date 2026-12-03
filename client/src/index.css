@@ -1096,3 +1096,135 @@ input:focus-visible {
     padding: 20px;
   }
 }
+
+
+/* SIMULATION RESULTS */
+
+.results-section {
+  background: #111114;
+  border: 1px solid #27272a;
+  border-radius: 11px;
+  padding: 19px;
+  margin-bottom: 18px;
+}
+
+.results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.results-heading h3 {
+  color: #e4e4e7;
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+
+.results-heading p {
+  color: #71717a;
+  font-size: 10px;
+  margin: 0;
+}
+
+.calculation-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #4ade80;
+  font-size: 9px;
+  letter-spacing: 0.8px;
+}
+
+.calculation-status span {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.result-card {
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 8px;
+  padding: 15px;
+  min-width: 0;
+}
+
+.result-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: #a1a1aa;
+  font-size: 10px;
+}
+
+.result-card-top svg {
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+
+.result-card > strong {
+  display: block;
+  margin-top: 15px;
+  font-size: 22px;
+  color: #fafafa;
+  overflow-wrap: anywhere;
+}
+
+.result-card > small {
+  display: block;
+  margin-top: 7px;
+  color: #71717a;
+  font-size: 9px;
+}
+
+.simulation-warnings {
+  background: #27200f;
+  border: 1px solid #713f12;
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 15px;
+}
+
+.warning-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fbbf24;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.simulation-warnings p {
+  color: #d4a84d;
+  font-size: 10px;
+  line-height: 1.6;
+  margin: 9px 0 0;
+}
+
+.model-disclaimer {
+  margin-top: 15px;
+  color: #71717a;
+  font-size: 9px;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 450px) {
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+}

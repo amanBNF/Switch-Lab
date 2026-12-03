@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import {
   Zap,
   Gauge,
@@ -19,6 +19,8 @@ import ControlPanel from "./components/controls/ControlPanel";
 import WaveformPanel from "./components/charts/WaveformPanel";
 import ComingSoon from "./components/dashboard/ComingSoon";
 import CircuitDesigner from "./components/circuit/CircuitDesigner";
+import SimulationResults from "./components/dashboard/SimulationResults";
+import { simulateSMPS } from "./engine/smpsEngine";
 
 export default function App() {
   const [activePage, setActivePage] = useState("Dashboard");
@@ -30,6 +32,11 @@ export default function App() {
     dutyCycle: 45,
     load: 40,
   });
+
+  const results = useMemo(
+    () => simulateSMPS(params),
+    [params]
+  );
 
   return (
     <div className="app-layout">
@@ -93,9 +100,9 @@ export default function App() {
 
             <MetricCard
               label="Output Voltage"
-              value="12.0"
+              value={results.output.voltage.toFixed(2)}
               unit="V"
-              description="Illustrative reference"
+              description="Calculated flyback output"
               icon={Gauge}
               color="green"
             />
@@ -118,6 +125,8 @@ export default function App() {
               color="orange"
             />
           </div>
+
+          <SimulationResults results={results} />
 
           <div className="workspace-grid">
             <CircuitPanel />

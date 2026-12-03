@@ -104,7 +104,7 @@ export default function ControlPanel({ params, setParams }) {
 
       <div className="control-note">
         <span>i</span>
-        Values are illustrative until the simulation engine is implemented.
+        Values are calculated using the educational SMPS model.
       </div>
     </section>
   );
